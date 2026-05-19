@@ -48,16 +48,29 @@ The cache is named `potty-star-v1`. When making changes that must reach installe
 
 ## Git workflow
 
-After every change: commit locally with a descriptive message then push to GitHub.
+**Commit and push to GitHub after every piece of work — no exceptions.** This ensures the project history is always up to date and any change can be reverted safely. Never leave completed work uncommitted.
+
+When to commit:
+- After adding or changing any feature
+- After fixing a bug
+- After updating any file, including `CLAUDE.md`
+
+Commit message format — one clear summary line, then bullet details if needed:
+
+```
+Add reward animation for 10-star milestone
+
+- Fireworks overlay triggered at exactly 10 stars
+- Auto-dismisses after 4 seconds
+```
+
+PowerShell commands to use every time (always refresh PATH first — `gh` and `git` may not be on the default bash PATH):
 
 ```powershell
-# Always refresh PATH first in PowerShell (gh/git may not be on default PATH)
 $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
 
-git add <files>
-git commit -m "Short summary
-
-- Bullet detail"
+git add <changed files>
+git commit -m "Summary line"
 git push
 ```
 
